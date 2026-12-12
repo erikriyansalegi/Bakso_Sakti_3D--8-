@@ -1,0 +1,6 @@
+node_modules/
+*.tmp
+*.log
+part_*.mp4
+Bakso_Sakti_3D_1080p.mp4
+render-frames/
