@@ -15,9 +15,9 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 7
+      max-parallel: 20
       matrix:
-        part: ['01', '02', '03', '04', '05', '06', '07']
+        part: ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,7 +36,7 @@ jobs:
         shell: bash
         run: |
           TOTAL=728.49
-          PARTS=7
+          PARTS=20
           START=$(awk -v p="${{ matrix.part }}" -v t="$TOTAL" -v n="$PARTS" 'BEGIN { printf "%.6f", (p - 1) * t / n }')
           END=$(awk -v p="${{ matrix.part }}" -v t="$TOTAL" -v n="$PARTS" 'BEGIN { printf "%.6f", p * t / n }')
           echo "start=$START" >> "$GITHUB_OUTPUT"
@@ -72,7 +72,7 @@ jobs:
         run: |
           set -euo pipefail
           mapfile -t PARTS < <(find parts -maxdepth 1 -type f -name 'part_*.mp4' | sort)
-          test "${#PARTS[@]}" -eq 7
+          test "${#PARTS[@]}" -eq 20
           printf "file '%s'\n" "${PARTS[@]}" > concat.txt
           ffmpeg -y -f concat -safe 0 -i concat.txt -c:v copy -an merged.mp4
 
